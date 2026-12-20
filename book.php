@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Verify valid time slot
-    $valid_slots = ['4PM-5PM', '5PM-6PM', '6PM-7PM', '7PM-8PM', '8PM-9PM', '9PM-10PM', '10PM-11PM'];
+    $valid_slots = ['2PM-3PM', '3PM-4PM', '4PM-5PM', '5PM-6PM', '6PM-7PM', '7PM-8PM', '8PM-9PM', '9PM-10PM', '10PM-11PM'];
     if (!in_array($time_slot, $valid_slots)) {
         $_SESSION['booking_error'] = 'Invalid time slot selected.';
         header("Location: dashboard.php");

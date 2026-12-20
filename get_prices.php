@@ -1,5 +1,7 @@
 <?php
+require_once 'config/security.php';
 session_start();
+send_security_headers();
 if (!isset($_SESSION['user_id'])) {
     http_response_code(403);
     exit();

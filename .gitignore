@@ -7,6 +7,16 @@ config/db_local.php
 # User uploads and generated runtime assets
 uploads/*
 !uploads/.htaccess
+!uploads/officials/
+uploads/officials/*
+!uploads/officials/.htaccess
+!uploads/officials/*.jpg
+!uploads/officials/*.jpeg
+!uploads/officials/*.png
+!uploads/officials/*.webp
+!uploads/profiles/
+uploads/profiles/*
+!uploads/profiles/.htaccess
 
 # Logging files
 logs/

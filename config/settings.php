@@ -41,7 +41,7 @@ function get_slot_price(string $slot): int {
  * Returns an associative array of all slot prices: ['4PM-5PM' => 15000, ...]
  */
 function get_all_slot_prices(): array {
-    $slots = ['4PM-5PM','5PM-6PM','6PM-7PM','7PM-8PM','8PM-9PM','9PM-10PM','10PM-11PM'];
+    $slots = ['2PM-3PM','3PM-4PM','4PM-5PM','5PM-6PM','6PM-7PM','7PM-8PM','8PM-9PM','9PM-10PM','10PM-11PM'];
     $prices = [];
     foreach ($slots as $slot) {
         $prices[$slot] = get_slot_price($slot);

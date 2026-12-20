@@ -1,4 +1,10 @@
+# Disable directory browsing
+Options -Indexes
+
 # Deny direct access to sensitive files
 <FilesMatch "\.(sql|md|log|sh|env)$">
     Require all denied
 </FilesMatch>
+
+# Block one-time utility scripts and hidden directories
+RedirectMatch 403 ^/(corner-flag-arena/)?(scripts|\.git)/.*$

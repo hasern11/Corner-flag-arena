@@ -1,5 +1,7 @@
 <?php
+require_once 'config/security.php';
 session_start();
+send_security_headers();
 header('Content-Type: application/json');
 
 if (!isset($_SESSION['user_id'])) {

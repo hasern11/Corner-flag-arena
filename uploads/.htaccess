@@ -1,16 +1,16 @@
 # Prevent execution of any scripts in the uploads folder
 <FilesMatch "\.(php|php3|php4|php5|phtml|pl|py|jsp|asp|sh|cgi)$">
-    ForceType text/plain
-    Deny from all
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Deny from all
+    </IfModule>
 </FilesMatch>
 
-# Disable PHP Engine
 <IfModule mod_php.c>
     php_flag engine off
 </IfModule>
-<IfModule mod_php5.c>
-    php_flag engine off
-</IfModule>
-<IfModule mod_php7.c>
+<IfModule mod_php8.c>
     php_flag engine off
 </IfModule>
