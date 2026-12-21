@@ -37,6 +37,11 @@ INSERT INTO `admins` (`id`, `username`, `password_hash`)
 VALUES (1, 'admin', '$2y$10$wR/p6r7lJv9/xHk5GekOJu.c/U6j9vUo756uN6U.vK88t.7bW.o.q')
 ON DUPLICATE KEY UPDATE `username`=`username`;
 
+-- Seed Corner Flag Arena admin account if not already exists (preserves later password changes)
+INSERT INTO `admins` (`username`, `password_hash`)
+VALUES ('cornerflag', '$2y$10$W7Sc5kEs82KSQajTEtHRa.gz8SBfbhOYKKrP9n9STG3UgdfvSG4ia')
+ON DUPLICATE KEY UPDATE `username`=`username`;
+
 -- Create rate_limits table
 CREATE TABLE IF NOT EXISTS `rate_limits` (
     `ip_address` VARCHAR(45) NOT NULL,
