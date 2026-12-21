@@ -4,11 +4,9 @@ session_start();
 send_security_headers();
 
 require_once 'config/db.php';
-require_once 'config/settings.php';
 require_once 'config/management_helper.php';
 
 $officials = $pdo->query("SELECT * FROM management_officials ORDER BY rank_order ASC")->fetchAll();
-$slot_prices = get_all_slot_prices();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -121,59 +119,6 @@ $slot_prices = get_all_slot_prices();
                     </div>
                     <div class="kpi-icon" style="color: var(--accent-red)">📅</div>
                 </div>
-            </div>
-        </section>
-
-        <!-- Booking Hours & Live Pricing -->
-        <?php
-            $slotCatalog = [
-                '2PM-3PM'   => ['time' => '2:00 PM – 3:00 PM',  'session' => 'Early Afternoon',   'period' => '☀️ Afternoon',      'prime' => false],
-                '3PM-4PM'   => ['time' => '3:00 PM – 4:00 PM',  'session' => 'Mid Afternoon',     'period' => '☀️ Afternoon',      'prime' => false],
-                '4PM-5PM'   => ['time' => '4:00 PM – 5:00 PM',  'session' => 'Afternoon Kick-off','period' => '☀️ Afternoon',      'prime' => false],
-                '5PM-6PM'   => ['time' => '5:00 PM – 6:00 PM',  'session' => 'Golden Hour',       'period' => '🌅 Sunset',         'prime' => false],
-                '6PM-7PM'   => ['time' => '6:00 PM – 7:00 PM',  'session' => 'Twilight Clash',    'period' => '🌙 Floodlights',    'prime' => true],
-                '7PM-8PM'   => ['time' => '7:00 PM – 8:00 PM',  'session' => 'Prime Time Lights', 'period' => '🌙 Floodlights',    'prime' => true],
-                '8PM-9PM'   => ['time' => '8:00 PM – 9:00 PM',  'session' => 'Evening Showdown',  'period' => '🌙 Floodlights',    'prime' => true],
-                '9PM-10PM'  => ['time' => '9:00 PM – 10:00 PM', 'session' => 'Night Lights',      'period' => '🌙 Night Session',  'prime' => false],
-                '10PM-11PM' => ['time' => '10:00 PM – 11:00 PM','session' => 'Closing Clash',     'period' => '🌙 Night Session',  'prime' => false],
-            ];
-            $bookHref = isset($_SESSION['user_id']) ? 'dashboard.php' : 'login.php';
-        ?>
-        <section class="mgmt-section" id="slots-pricing">
-            <div class="mgmt-section-head">
-                <div>
-                    <span class="mgmt-section-eyebrow">Matchday Schedule &amp; Rates</span>
-                    <h2 class="mgmt-section-title">Available Slots &amp; Pricing</h2>
-                    <p style="color: var(--ref-slate); font-size: 0.94rem; margin-top: 0.25rem;">
-                        Full 1-hour pitch reservations available daily from 2:00 PM to 11:00 PM. Select a session to book online.
-                    </p>
-                </div>
-                <a href="<?php echo $bookHref; ?>" class="btn btn-primary" style="padding: 0.6rem 1.25rem; font-size: 0.9rem;">
-                    Reserve a Slot &rarr;
-                </a>
-            </div>
-
-            <div class="pricing-slots-grid">
-                <?php foreach ($slotCatalog as $slotKey => $meta): ?>
-                    <?php $price = (int) ($slot_prices[$slotKey] ?? 15000); ?>
-                    <article class="pricing-slot-card <?php echo $meta['prime'] ? 'is-prime' : ''; ?>">
-                        <div class="pricing-slot-top">
-                            <span class="pricing-period"><?php echo $meta['period']; ?></span>
-                            <?php if ($meta['prime']): ?>
-                                <span class="pricing-prime-tag">Prime Time</span>
-                            <?php endif; ?>
-                        </div>
-                        <div class="pricing-slot-time"><?php echo htmlspecialchars($meta['time']); ?></div>
-                        <div class="pricing-slot-session"><?php echo htmlspecialchars($meta['session']); ?></div>
-                        <div class="pricing-slot-footer">
-                            <div class="pricing-amount">
-                                &#8358;<?php echo number_format($price); ?>
-                                <small>/ hr</small>
-                            </div>
-                            <a href="<?php echo $bookHref; ?>" class="pricing-book-link">Book &rarr;</a>
-                        </div>
-                    </article>
-                <?php endforeach; ?>
             </div>
         </section>
 
