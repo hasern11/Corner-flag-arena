@@ -360,6 +360,37 @@ if (isset($_SESSION['admin_success'])) {
                         </div>
                     </form>
 
+                    <!-- Admin Account Security (Change Password) -->
+                    <div class="mgmt-section-head" style="margin-top: 2.5rem; margin-bottom: 1.25rem; padding-bottom: 0.75rem;">
+                        <div>
+                            <span class="mgmt-section-eyebrow">Admin Security</span>
+                            <h3 class="mgmt-section-title" style="font-size: 1.25rem;">Change Admin Password</h3>
+                            <p style="color: var(--ref-slate); font-size: 0.88rem; margin-top: 0.25rem;">
+                                Update the administrator login password for <strong><?php echo htmlspecialchars($_SESSION['admin_username'] ?? 'admin'); ?></strong>. Minimum 8 characters.
+                            </p>
+                        </div>
+                    </div>
+
+                    <form action="admin_management_action.php" method="POST" style="background: #f8fafc; border: 1px solid #d1e7da; border-radius: 14px; padding: 1.4rem;">
+                        <?php echo csrf_field(); ?>
+                        <input type="hidden" name="action" value="change_admin_password">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                            <div>
+                                <label for="admin_current_password" style="display:block; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.3rem;">Current Password</label>
+                                <input type="password" id="admin_current_password" name="current_password" class="form-control" required placeholder="Enter current password">
+                            </div>
+                            <div>
+                                <label for="admin_new_password" style="display:block; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.3rem;">New Password (min 8 chars)</label>
+                                <input type="password" id="admin_new_password" name="new_password" class="form-control" required minlength="8" placeholder="Enter strong password">
+                            </div>
+                            <div>
+                                <label for="admin_confirm_password" style="display:block; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.3rem;">Confirm New Password</label>
+                                <input type="password" id="admin_confirm_password" name="confirm_password" class="form-control" required minlength="8" placeholder="Repeat new password">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-yellow" style="padding: 0.65rem 1.5rem; font-size: 0.92rem;">🔒 Update Admin Password</button>
+                    </form>
+
                     <script>
                         document.getElementById('applyBulkPriceBtn').addEventListener('click', function() {
                             var bulkVal = document.getElementById('bulkPriceInput').value;

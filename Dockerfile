@@ -17,6 +17,9 @@ RUN a2enmod rewrite \
 # Copy application source
 COPY . /var/www/html/
 
+# Keep a seed copy of uploads (.htaccess + official portraits) for mounted volumes
+RUN cp -a /var/www/html/uploads /usr/local/share/cfa-uploads-seed
+
 # Copy and prepare entrypoint script
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh \

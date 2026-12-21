@@ -272,6 +272,40 @@ try {
         $_SESSION['admin_success'] = 'Daily facility inspection saved for ' . date('M d, Y', strtotime($inspection_date)) . '.';
         redirect_back('inspections', $inspection_date);
 
+    } elseif ($action === 'change_admin_password') {
+        $current_password = $_POST['current_password'] ?? '';
+        $new_password     = $_POST['new_password'] ?? '';
+        $confirm_password = $_POST['confirm_password'] ?? '';
+        $admin_username   = $_SESSION['admin_username'] ?? 'admin';
+
+        if ($current_password === '' || $new_password === '' || $confirm_password === '') {
+            $_SESSION['admin_error'] = 'All password fields are required.';
+            redirect_back('settings');
+        }
+        if (strlen($new_password) < 8) {
+            $_SESSION['admin_error'] = 'New admin password must be at least 8 characters.';
+            redirect_back('settings');
+        }
+        if ($new_password !== $confirm_password) {
+            $_SESSION['admin_error'] = 'New admin passwords do not match.';
+            redirect_back('settings');
+        }
+
+        $stmt = $pdo->prepare("SELECT id, password_hash FROM admins WHERE username = ? LIMIT 1");
+        $stmt->execute([$admin_username]);
+        $adminRow = $stmt->fetch();
+
+        if (!$adminRow || !password_verify($current_password, $adminRow['password_hash'])) {
+            $_SESSION['admin_error'] = 'Current admin password is incorrect.';
+            redirect_back('settings');
+        }
+
+        $newHash = password_hash($new_password, PASSWORD_DEFAULT);
+        $pdo->prepare("UPDATE admins SET password_hash = ? WHERE id = ?")->execute([$newHash, $adminRow['id']]);
+        session_regenerate_id(true);
+        $_SESSION['admin_success'] = 'Admin password updated successfully!';
+        redirect_back('settings');
+
     } else {
         $_SESSION['admin_error'] = 'Unknown management action.';
         redirect_back($redirect_view);
