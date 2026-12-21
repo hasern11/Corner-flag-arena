@@ -22,7 +22,7 @@ $formatted_date = date('l, F d, Y', strtotime($date));
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Booking Submitted - Corner Flag Arena</title>
     <link rel="icon" href="assets/logo.png" type="image/png">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=<?php echo filemtime(__DIR__ . '/css/style.css'); ?>">
 </head>
 <body>
     <header>
@@ -46,7 +46,7 @@ $formatted_date = date('l, F d, Y', strtotime($date));
     <div class="container">
         <div class="success-card">
             <div class="success-icon-wrapper">
-                <span>✓</span>
+                <span>âœ“</span>
             </div>
             
             <h2 class="success-title">Booking Submitted!</h2>
@@ -82,5 +82,6 @@ $formatted_date = date('l, F d, Y', strtotime($date));
             <p>&copy; <?php echo date('Y'); ?> Corner Flag Arena. All rights reserved.</p>
         </div>
     </footer>
+    <script src="assets/nav.js?v=<?php echo filemtime(__DIR__ . '/assets/nav.js'); ?>"></script>
 </body>
 </html>

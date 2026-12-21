@@ -31,7 +31,7 @@ $formatted_date = date('F d, Y', strtotime($date));
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Payment Instructions - Corner Flag Arena</title>
     <link rel="icon" href="assets/logo.png" type="image/png">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=<?php echo filemtime(__DIR__ . '/css/style.css'); ?>">
 </head>
 <body>
     <header>
@@ -94,7 +94,7 @@ $formatted_date = date('F d, Y', strtotime($date));
                 <div class="form-group">
                     <label style="font-size: 1.05rem; margin-bottom: 0.75rem;">Upload Payment Receipt Screenshot</label>
                     <div class="file-upload-zone" id="fileUploadZone">
-                        <div class="file-upload-icon">📷</div>
+                        <div class="file-upload-icon">ðŸ“·</div>
                         <div class="file-upload-text">Click or Drag & Drop screenshot here</div>
                         <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">PNG, JPG, JPEG, GIF (Max 5MB)</div>
                         <input type="file" id="payment_proof" name="payment_proof" accept="image/*" required>
@@ -159,5 +159,6 @@ $formatted_date = date('F d, Y', strtotime($date));
             });
         });
     </script>
+    <script src="assets/nav.js?v=<?php echo filemtime(__DIR__ . '/assets/nav.js'); ?>"></script>
 </body>
 </html>

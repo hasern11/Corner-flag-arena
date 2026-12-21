@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - Corner Flag Arena</title>
     <link rel="icon" href="assets/logo.png" type="image/png">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=<?php echo filemtime(__DIR__ . '/css/style.css'); ?>">
 </head>
 <body>
     <header>
@@ -82,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <?php if (!empty($error)): ?>
                 <div class="alert alert-danger">
-                    <span>⚠️</span> <?php echo htmlspecialchars($error); ?>
+                    <span>âš ï¸</span> <?php echo htmlspecialchars($error); ?>
                 </div>
             <?php endif; ?>
 
@@ -118,5 +118,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p>&copy; <?php echo date('Y'); ?> Corner Flag Arena. All rights reserved.</p>
         </div>
     </footer>
+    <script src="assets/nav.js?v=<?php echo filemtime(__DIR__ . '/assets/nav.js'); ?>"></script>
 </body>
 </html>

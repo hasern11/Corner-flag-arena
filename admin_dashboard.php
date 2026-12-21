@@ -104,7 +104,7 @@ if (isset($_SESSION['admin_success'])) {
                 </div>
             </a>
             <ul class="nav-links">
-                <li><span class="admin-mode-pill">👑 Admin Portal</span></li>
+                <li><span class="admin-mode-pill">ðŸ‘‘ Admin Portal</span></li>
                 <li><a href="management.php" target="_blank">Public Site</a></li>
                 <li><a href="logout.php">Logout</a></li>
             </ul>
@@ -118,7 +118,7 @@ if (isset($_SESSION['admin_success'])) {
             <ul class="admin-sidebar-nav">
                 <li>
                     <a href="admin_dashboard.php?view=bookings" class="<?php echo $view === 'bookings' ? 'active' : ''; ?>">
-                        <span>📋 Bookings List</span>
+                        <span>ðŸ“‹ Bookings List</span>
                         <?php if ($pending_bookings > 0): ?>
                             <span class="sidebar-count-badge"><?php echo (int) $pending_bookings; ?></span>
                         <?php endif; ?>
@@ -126,12 +126,12 @@ if (isset($_SESSION['admin_success'])) {
                 </li>
                 <li>
                     <a href="admin_dashboard.php?view=calendar" class="<?php echo $view === 'calendar' ? 'active' : ''; ?>">
-                        <span>📅 Visual Calendar</span>
+                        <span>ðŸ“… Visual Calendar</span>
                     </a>
                 </li>
                 <li>
                     <a href="admin_dashboard.php?view=users" class="<?php echo $view === 'users' ? 'active' : ''; ?>">
-                        <span>👥 Registered Users</span>
+                        <span>ðŸ‘¥ Registered Users</span>
                     </a>
                 </li>
             </ul>
@@ -140,22 +140,22 @@ if (isset($_SESSION['admin_success'])) {
             <ul class="admin-sidebar-nav">
                 <li>
                     <a href="admin_dashboard.php?view=management" class="<?php echo $view === 'management' ? 'active' : ''; ?>">
-                        <span>👔 Management Profiles</span>
+                        <span>ðŸ‘” Management Profiles</span>
                     </a>
                 </li>
                 <li>
                     <a href="admin_dashboard.php?view=inspections" class="<?php echo $view === 'inspections' ? 'active' : ''; ?>">
-                        <span>🧹 Daily Inspections</span>
+                        <span>ðŸ§¹ Daily Inspections</span>
                     </a>
                 </li>
                 <li>
                     <a href="admin_dashboard.php?view=duties" class="<?php echo $view === 'duties' ? 'active' : ''; ?>">
-                        <span>📝 Staff &amp; Duties</span>
+                        <span>ðŸ“ Staff &amp; Duties</span>
                     </a>
                 </li>
                 <li>
                     <a href="admin_dashboard.php?view=rules" class="<?php echo $view === 'rules' ? 'active' : ''; ?>">
-                        <span>📜 Staff Rules</span>
+                        <span>ðŸ“œ Staff Rules</span>
                     </a>
                 </li>
             </ul>
@@ -164,12 +164,12 @@ if (isset($_SESSION['admin_success'])) {
             <ul class="admin-sidebar-nav">
                 <li>
                     <a href="admin_dashboard.php?view=settings" class="<?php echo $view === 'settings' ? 'active' : ''; ?>">
-                        <span>⚙️ Slot Pricing</span>
+                        <span>âš™ï¸ Slot Pricing</span>
                     </a>
                 </li>
                 <li>
                     <a href="index.php">
-                        <span>🏠 Main Website</span>
+                        <span>ðŸ  Main Website</span>
                     </a>
                 </li>
             </ul>
@@ -187,13 +187,13 @@ if (isset($_SESSION['admin_success'])) {
                     'inspections' => ['title' => 'Daily Facility Inspections',     'sub' => 'Cleanliness, Pitch Readiness & Maintenance Log'],
                     'duties'      => ['title' => 'Staff Roster & Duty Tracker',    'sub' => 'Daily Assignments & Operational Performance'],
                     'rules'       => ['title' => 'Official Staff Regulations',     'sub' => 'Arena Policies, Discipline & Accountability'],
-                    'settings'    => ['title' => 'Pitch Slot Pricing Settings',    'sub' => 'Configure Hourly Rates (2:00 PM – 11:00 PM)'],
+                    'settings'    => ['title' => 'Pitch Slot Pricing Settings',    'sub' => 'Configure Hourly Rates (2:00 PM â€“ 11:00 PM)'],
                 ];
                 $currentMeta = $viewTitles[$view] ?? $viewTitles['bookings'];
             ?>
             <div class="admin-top-banner">
                 <div class="admin-top-left">
-                    <div class="admin-crest-icon">⚽</div>
+                    <div class="admin-crest-icon">âš½</div>
                     <div>
                         <span class="dash-eyebrow" style="color: #f6d57a;">Corner Flag Arena &bull; Administration</span>
                         <h1><?php echo htmlspecialchars($currentMeta['title']); ?></h1>
@@ -202,12 +202,12 @@ if (isset($_SESSION['admin_success'])) {
                 </div>
                 <div class="admin-top-right">
                     <div class="admin-top-meta">
-                        <span class="admin-meta-chip">👤 <?php echo htmlspecialchars($_SESSION['admin_username'] ?? 'admin'); ?></span>
-                        <span class="admin-meta-chip">📅 <?php echo date('D, M j, Y'); ?></span>
+                        <span class="admin-meta-chip">ðŸ‘¤ <?php echo htmlspecialchars($_SESSION['admin_username'] ?? 'admin'); ?></span>
+                        <span class="admin-meta-chip">ðŸ“… <?php echo date('D, M j, Y'); ?></span>
                     </div>
                     <div class="admin-quick-links">
-                        <a href="admin_dashboard.php?view=calendar" class="admin-quick-btn">📅 Calendar</a>
-                        <a href="admin_dashboard.php?view=inspections" class="admin-quick-btn">🧹 Inspections</a>
+                        <a href="admin_dashboard.php?view=calendar" class="admin-quick-btn">ðŸ“… Calendar</a>
+                        <a href="admin_dashboard.php?view=inspections" class="admin-quick-btn">ðŸ§¹ Inspections</a>
                     </div>
                 </div>
             </div>
@@ -215,13 +215,13 @@ if (isset($_SESSION['admin_success'])) {
             <!-- Admin Alert Messages -->
             <?php if (!empty($success)): ?>
                 <div class="alert alert-success">
-                    <span>✅</span> <?php echo htmlspecialchars($success); ?>
+                    <span>âœ…</span> <?php echo htmlspecialchars($success); ?>
                 </div>
             <?php endif; ?>
 
             <?php if (!empty($error)): ?>
                 <div class="alert alert-danger">
-                    <span>⚠️</span> <?php echo htmlspecialchars($error); ?>
+                    <span>âš ï¸</span> <?php echo htmlspecialchars($error); ?>
                 </div>
             <?php endif; ?>
 
@@ -233,7 +233,7 @@ if (isset($_SESSION['admin_success'])) {
                         <div class="dash-kpi-num"><?php echo $total_bookings; ?></div>
                         <small class="dash-kpi-sub">All recorded bookings</small>
                     </div>
-                    <div class="dash-kpi-icon-box">📋</div>
+                    <div class="dash-kpi-icon-box">ðŸ“‹</div>
                 </div>
                 <div class="dash-kpi-pro pending">
                     <div>
@@ -241,7 +241,7 @@ if (isset($_SESSION['admin_success'])) {
                         <div class="dash-kpi-num"><?php echo $pending_bookings; ?></div>
                         <small class="dash-kpi-sub">Pending admin approval</small>
                     </div>
-                    <div class="dash-kpi-icon-box">⏳</div>
+                    <div class="dash-kpi-icon-box">â³</div>
                 </div>
                 <div class="dash-kpi-pro approved">
                     <div>
@@ -249,15 +249,15 @@ if (isset($_SESSION['admin_success'])) {
                         <div class="dash-kpi-num"><?php echo $approved_bookings; ?></div>
                         <small class="dash-kpi-sub">Confirmed match slots</small>
                     </div>
-                    <div class="dash-kpi-icon-box">✅</div>
+                    <div class="dash-kpi-icon-box">âœ…</div>
                 </div>
                 <div class="dash-kpi-pro revenue">
                     <div>
                         <span class="dash-kpi-label">Total Revenue</span>
-                        <div class="dash-kpi-num">₦<?php echo number_format($total_revenue); ?></div>
+                        <div class="dash-kpi-num">â‚¦<?php echo number_format($total_revenue); ?></div>
                         <small class="dash-kpi-sub">From approved games</small>
                     </div>
-                    <div class="dash-kpi-icon-box">💰</div>
+                    <div class="dash-kpi-icon-box">ðŸ’°</div>
                 </div>
             </div>
 
@@ -298,7 +298,7 @@ if (isset($_SESSION['admin_success'])) {
                             <span class="mgmt-section-eyebrow">Revenue &amp; Rate Management</span>
                             <h3 class="mgmt-section-title" style="font-size: 1.32rem;">Pitch Slot Pricing Settings</h3>
                             <p style="color: var(--ref-slate); font-size: 0.9rem; margin-top: 0.25rem;">
-                                Set hourly rates for all 9 daily pitch slots (2:00 PM – 11:00 PM). Updates take effect immediately across the website.
+                                Set hourly rates for all 9 daily pitch slots (2:00 PM â€“ 11:00 PM). Updates take effect immediately across the website.
                             </p>
                         </div>
                         <div class="settings-bulk-bar">
@@ -316,15 +316,15 @@ if (isset($_SESSION['admin_success'])) {
                         <div class="settings-pricing-grid">
                             <?php
                             $slot_labels = [
-                                '2PM-3PM'   => ['label' => '2:00 PM – 3:00 PM',  'session' => 'Early Afternoon',    'icon' => '☀️', 'prime' => false],
-                                '3PM-4PM'   => ['label' => '3:00 PM – 4:00 PM',  'session' => 'Mid Afternoon',      'icon' => '☀️', 'prime' => false],
-                                '4PM-5PM'   => ['label' => '4:00 PM – 5:00 PM',  'session' => 'Afternoon Kick-off', 'icon' => '☀️', 'prime' => false],
-                                '5PM-6PM'   => ['label' => '5:00 PM – 6:00 PM',  'session' => 'Golden Hour',        'icon' => '🌅', 'prime' => false],
-                                '6PM-7PM'   => ['label' => '6:00 PM – 7:00 PM',  'session' => 'Twilight Clash',     'icon' => '🌙', 'prime' => true],
-                                '7PM-8PM'   => ['label' => '7:00 PM – 8:00 PM',  'session' => 'Prime Time Lights',  'icon' => '🌙', 'prime' => true],
-                                '8PM-9PM'   => ['label' => '8:00 PM – 9:00 PM',  'session' => 'Evening Showdown',   'icon' => '🌙', 'prime' => true],
-                                '9PM-10PM'  => ['label' => '9:00 PM – 10:00 PM', 'session' => 'Night Lights',       'icon' => '🌙', 'prime' => false],
-                                '10PM-11PM' => ['label' => '10:00 PM – 11:00 PM','session' => 'Closing Clash',      'icon' => '🌙', 'prime' => false],
+                                '2PM-3PM'   => ['label' => '2:00 PM â€“ 3:00 PM',  'session' => 'Early Afternoon',    'icon' => 'â˜€ï¸', 'prime' => false],
+                                '3PM-4PM'   => ['label' => '3:00 PM â€“ 4:00 PM',  'session' => 'Mid Afternoon',      'icon' => 'â˜€ï¸', 'prime' => false],
+                                '4PM-5PM'   => ['label' => '4:00 PM â€“ 5:00 PM',  'session' => 'Afternoon Kick-off', 'icon' => 'â˜€ï¸', 'prime' => false],
+                                '5PM-6PM'   => ['label' => '5:00 PM â€“ 6:00 PM',  'session' => 'Golden Hour',        'icon' => 'ðŸŒ…', 'prime' => false],
+                                '6PM-7PM'   => ['label' => '6:00 PM â€“ 7:00 PM',  'session' => 'Twilight Clash',     'icon' => 'ðŸŒ™', 'prime' => true],
+                                '7PM-8PM'   => ['label' => '7:00 PM â€“ 8:00 PM',  'session' => 'Prime Time Lights',  'icon' => 'ðŸŒ™', 'prime' => true],
+                                '8PM-9PM'   => ['label' => '8:00 PM â€“ 9:00 PM',  'session' => 'Evening Showdown',   'icon' => 'ðŸŒ™', 'prime' => true],
+                                '9PM-10PM'  => ['label' => '9:00 PM â€“ 10:00 PM', 'session' => 'Night Lights',       'icon' => 'ðŸŒ™', 'prime' => false],
+                                '10PM-11PM' => ['label' => '10:00 PM â€“ 11:00 PM','session' => 'Closing Clash',      'icon' => 'ðŸŒ™', 'prime' => false],
                             ];
                             foreach ($slot_labels as $slot => $meta):
                                 $price = $slot_prices[$slot] ?? 15000;
@@ -354,9 +354,9 @@ if (isset($_SESSION['admin_success'])) {
 
                         <div class="settings-save-footer">
                             <span style="font-size: 0.84rem; color: var(--ref-slate);">
-                                ✅ Changes apply immediately to the Home Page, User Dashboard, and Payment Instructions.
+                                âœ… Changes apply immediately to the Home Page, User Dashboard, and Payment Instructions.
                             </span>
-                            <button type="submit" id="saveBtn" class="btn btn-primary" style="padding: 0.72rem 1.75rem; font-size: 0.96rem;">💾 Save All Slot Prices</button>
+                            <button type="submit" id="saveBtn" class="btn btn-primary" style="padding: 0.72rem 1.75rem; font-size: 0.96rem;">ðŸ’¾ Save All Slot Prices</button>
                         </div>
                     </form>
 
@@ -388,7 +388,7 @@ if (isset($_SESSION['admin_success'])) {
                                 <input type="password" id="admin_confirm_password" name="confirm_password" class="form-control" required minlength="8" placeholder="Repeat new password">
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-yellow" style="padding: 0.65rem 1.5rem; font-size: 0.92rem;">🔒 Update Admin Password</button>
+                        <button type="submit" class="btn btn-yellow" style="padding: 0.65rem 1.5rem; font-size: 0.92rem;">ðŸ”’ Update Admin Password</button>
                     </form>
 
                     <script>
@@ -412,7 +412,7 @@ if (isset($_SESSION['admin_success'])) {
                 <?php elseif ($view === 'management'): ?>
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
                         <h3 class="panel-title" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">Management Profiles &amp; Portraits</h3>
-                        <a href="management.php" target="_blank" class="btn btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.85rem;">🌐 View Public Page</a>
+                        <a href="management.php" target="_blank" class="btn btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.85rem;">ðŸŒ View Public Page</a>
                     </div>
                     <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
                         Upload or replace official photographs, update names/nicknames, and maintain responsibilities. Neutral placeholders are shown publicly until a portrait is uploaded.
@@ -565,7 +565,7 @@ if (isset($_SESSION['admin_success'])) {
                                             <td><span class="status-pill status-completed"><?php echo (int) $hist['completed_count']; ?> Completed</span></td>
                                             <td><span class="status-pill status-pending"><?php echo (int) $hist['pending_count']; ?> Pending</span></td>
                                             <td><span class="status-pill status-attention"><?php echo (int) $hist['attention_count']; ?> Needs Attention</span></td>
-                                            <td><?php echo htmlspecialchars($hist['last_updated_by'] ?? '—'); ?></td>
+                                            <td><?php echo htmlspecialchars($hist['last_updated_by'] ?? 'â€”'); ?></td>
                                             <td>
                                                 <a href="admin_dashboard.php?view=inspections&inspection_date=<?php echo urlencode($hist['inspection_date']); ?>" class="btn btn-secondary" style="padding: 0.3rem 0.7rem; font-size: 0.8rem;">Open</a>
                                             </td>
@@ -579,7 +579,7 @@ if (isset($_SESSION['admin_success'])) {
                 <?php elseif ($view === 'duties'): ?>
                     <h3 class="panel-title">Staff Roster &amp; Daily Duty Management</h3>
                     <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
-                        The Head of Operations (Dayyabu Abubakar — COACH) coordinates staff duties, while the Facility Supervisor (Hassan Ahmad) monitors cleanliness and maintenance.
+                        The Head of Operations (Dayyabu Abubakar â€” COACH) coordinates staff duties, while the Facility Supervisor (Hassan Ahmad) monitors cleanliness and maintenance.
                     </p>
 
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
@@ -636,9 +636,9 @@ if (isset($_SESSION['admin_success'])) {
                                     <div>
                                         <label style="display:block; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.25rem;">Supervisor</label>
                                         <select name="supervised_by" class="form-control">
-                                            <option value="Dayyabu Abubakar (COACH)">Dayyabu Abubakar (COACH) — Head of Operations</option>
-                                            <option value="Hassan Ahmad">Hassan Ahmad — Facility Supervisor</option>
-                                            <option value="Abdulbasit Abdallah (BASI)">Abdulbasit Abdallah (BASI) — Assistant GM</option>
+                                            <option value="Dayyabu Abubakar (COACH)">Dayyabu Abubakar (COACH) â€” Head of Operations</option>
+                                            <option value="Hassan Ahmad">Hassan Ahmad â€” Facility Supervisor</option>
+                                            <option value="Abdulbasit Abdallah (BASI)">Abdulbasit Abdallah (BASI) â€” Assistant GM</option>
                                         </select>
                                     </div>
                                     <div>
@@ -676,7 +676,7 @@ if (isset($_SESSION['admin_success'])) {
                                         <tr>
                                             <td style="font-weight: 700;"><?php echo htmlspecialchars($st['full_name']); ?></td>
                                             <td><?php echo htmlspecialchars($st['role_title']); ?></td>
-                                            <td><?php echo htmlspecialchars($st['phone'] ?? '—'); ?></td>
+                                            <td><?php echo htmlspecialchars($st['phone'] ?? 'â€”'); ?></td>
                                             <td>
                                                 <span class="status-pill <?php echo $st['status'] === 'active' ? 'status-completed' : 'status-pending'; ?>">
                                                     <?php echo htmlspecialchars(ucfirst($st['status'])); ?>
@@ -765,7 +765,7 @@ if (isset($_SESSION['admin_success'])) {
                 <?php elseif ($view === 'rules'): ?>
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
                         <h3 class="panel-title" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">Official Staff Rules &amp; Regulations</h3>
-                        <a href="management.php#rules" target="_blank" class="btn btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.85rem;">🌐 Preview Public Rules</a>
+                        <a href="management.php#rules" target="_blank" class="btn btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.85rem;">ðŸŒ Preview Public Rules</a>
                     </div>
                     <div style="display: grid; gap: 1.25rem;">
                         <?php foreach ($staff_rules as $rule): ?>
@@ -876,7 +876,7 @@ if (isset($_SESSION['admin_success'])) {
                                             <td style="font-weight: 600;"><?php echo date('M d, Y', strtotime($booking['booking_date'])); ?></td>
                                             <td><?php echo htmlspecialchars($booking['time_slot']); ?></td>
                                             <td>
-                                                 <button type="button" class="btn btn-secondary zoomable-img" data-src="<?php echo htmlspecialchars($booking['payment_proof']); ?>" style="padding: 0.35rem 0.75rem; font-size: 0.8rem; white-space: nowrap;">🖼️ View Receipt</button>
+                                                 <button type="button" class="btn btn-secondary zoomable-img" data-src="<?php echo htmlspecialchars($booking['payment_proof']); ?>" style="padding: 0.35rem 0.75rem; font-size: 0.8rem; white-space: nowrap;">ðŸ–¼ï¸ View Receipt</button>
                                             </td>
                                             <td>
                                                 <span class="badge badge-<?php echo $booking['status']; ?>">
@@ -1030,7 +1030,7 @@ if (isset($_SESSION['admin_success'])) {
                                     dayBookings.slice(0, 3).forEach(b => {
                                         let badge = document.createElement('div');
                                         badge.className = 'cal-slot-pill ' + (b.status === 'approved' ? 'cal-pill-approved' : 'cal-pill-pending');
-                                        badge.textContent = (b.status === 'approved' ? '✔ ' : '⏳ ') + `${b.time_slot} • ${b.user_name}`;
+                                        badge.textContent = (b.status === 'approved' ? 'âœ” ' : 'â³ ') + `${b.time_slot} â€¢ ${b.user_name}`;
                                         cell.appendChild(badge);
                                     });
                                     if (dayBookings.length > 3) {
@@ -1107,7 +1107,7 @@ if (isset($_SESSION['admin_success'])) {
                                 <td>${escapeHtml(b.user_phone)}</td>
                                 <td style="font-weight: 600;">${escapeHtml(b.time_slot)}</td>
                                 <td>
-                                    <button type="button" class="btn btn-secondary zoomable-img-dynamic" data-src="${escapeHtml(b.payment_proof)}" style="padding: 0.3rem 0.6rem; font-size: 0.78rem; white-space: nowrap;">🖼️ View</button>
+                                    <button type="button" class="btn btn-secondary zoomable-img-dynamic" data-src="${escapeHtml(b.payment_proof)}" style="padding: 0.3rem 0.6rem; font-size: 0.78rem; white-space: nowrap;">ðŸ–¼ï¸ View</button>
                                 </td>
                                 <td>
                                     <span class="badge badge-${b.status}">${b.status}</span>
@@ -1205,5 +1205,6 @@ if (isset($_SESSION['admin_success'])) {
             }
         });
     </script>
+    <script src="assets/nav.js?v=<?php echo filemtime(__DIR__ . '/assets/nav.js'); ?>"></script>
 </body>
 </html>
