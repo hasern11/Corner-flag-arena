@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once 'config/security.php';
 session_start();
 send_security_headers();

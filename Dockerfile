@@ -30,8 +30,8 @@ RUN mkdir -p /var/www/html/uploads/officials /var/www/html/uploads/profiles /var
     && chown -R www-data:www-data /var/www/html/uploads /var/www/html/logs \
     && chmod -R 775 /var/www/html/uploads /var/www/html/logs
 
-# Hide PHP version header and tune upload limits
-RUN echo "expose_php = Off\nupload_max_filesize = 8M\npost_max_size = 10M" > /usr/local/etc/php/conf.d/corner-flag-arena.ini
+# Hide PHP version header, disable display_errors in production, and tune upload limits
+RUN echo "expose_php = Off\ndisplay_errors = Off\nlog_errors = On\nupload_max_filesize = 8M\npost_max_size = 10M" > /usr/local/etc/php/conf.d/corner-flag-arena.ini
 
 EXPOSE 8080
 
