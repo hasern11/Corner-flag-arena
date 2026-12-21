@@ -50,7 +50,7 @@ $officials = $pdo->query("SELECT * FROM management_officials ORDER BY rank_order
                     <img src="assets/logo.png" alt="Corner Flag Arena Crest">
                     <span>Badawa Layout, Kano &bull; Open 2:00 PM – 11:00 PM</span>
                 </div>
-                <h1>Welcome to <span>Corner Flag Arena</span></h1>
+                <h1><small class="hero-welcome-small">Welcome to</small><span class="hero-brand-big">CORNER FLAG ARENA</span></h1>
                 <p>
                     Experience football on our state-of-the-art artificial turf with professional floodlights, disciplined management, and instant online slot reservations.
                 </p>
