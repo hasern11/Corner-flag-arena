@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // CSRF check
     require_csrf();
 
-    // Rate limiting â€” 5 attempts, 15-min lockout
+    // Rate limiting — 5 attempts, 15-min lockout
     if (is_rate_limited($rate_key)) {
         $mins = get_lockout_minutes_remaining($rate_key);
         $error = "Too many failed attempts. Please wait {$mins} minute(s) before trying again.";
@@ -78,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <?php if (!empty($error)): ?>
                 <div class="alert alert-danger">
-                    <span>âš ï¸</span> <?php echo htmlspecialchars($error); ?>
+                    <span>⚠️</span> <?php echo htmlspecialchars($error); ?>
                 </div>
             <?php endif; ?>
 

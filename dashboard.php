@@ -93,13 +93,13 @@ if (isset($_SESSION['booking_success'])) {
                     <?php endif; ?>
                 </a>
                 <div>
-                    <span class="dash-eyebrow">âš½ Player Reservation Portal</span>
+                    <span class="dash-eyebrow">⚽ Player Reservation Portal</span>
                     <h2>Welcome back, <?php echo htmlspecialchars($user_name); ?>!</h2>
-                    <p>Check real-time pitch availability (2:00 PM â€“ 11:00 PM), reserve your slot, and track approval status below.</p>
+                    <p>Check real-time pitch availability (2:00 PM – 11:00 PM), reserve your slot, and track approval status below.</p>
                 </div>
             </div>
             <div class="dash-welcome-badge">
-                <strong>2PM â€“ 11PM</strong>
+                <strong>2PM – 11PM</strong>
                 <span>Daily Pitch Hours</span>
             </div>
         </div>
@@ -109,7 +109,7 @@ if (isset($_SESSION['booking_success'])) {
             <?php foreach ($recent_status_updates as $update): 
                 $date_formatted = date('M d, Y', strtotime($update['booking_date']));
                 $status_class = $update['status'] === 'approved' ? 'success' : 'danger';
-                $status_icon = $update['status'] === 'approved' ? 'âœ…' : 'âŒ';
+                $status_icon = $update['status'] === 'approved' ? '✅' : '❌';
                 $status_text = $update['status'] === 'approved' ? 'approved' : 'rejected';
             ?>
                 <div class="notification-banner">
@@ -128,13 +128,13 @@ if (isset($_SESSION['booking_success'])) {
 
         <?php if (!empty($success)): ?>
             <div class="alert alert-success">
-                <span>âœ…</span> <?php echo htmlspecialchars($success); ?>
+                <span>✅</span> <?php echo htmlspecialchars($success); ?>
             </div>
         <?php endif; ?>
 
         <?php if (!empty($error)): ?>
             <div class="alert alert-danger">
-                <span>âš ï¸</span> <?php echo htmlspecialchars($error); ?>
+                <span>⚠️</span> <?php echo htmlspecialchars($error); ?>
             </div>
         <?php endif; ?>
 
@@ -146,7 +146,7 @@ if (isset($_SESSION['booking_success'])) {
                     <div class="dash-kpi-num"><?php echo $total_bookings; ?></div>
                     <small class="dash-kpi-sub">All-time reservations</small>
                 </div>
-                <div class="dash-kpi-icon-box">ðŸ“‹</div>
+                <div class="dash-kpi-icon-box">📋</div>
             </div>
             <div class="dash-kpi-pro pending">
                 <div>
@@ -154,7 +154,7 @@ if (isset($_SESSION['booking_success'])) {
                     <div class="dash-kpi-num"><?php echo $pending_bookings; ?></div>
                     <small class="dash-kpi-sub">Awaiting admin review</small>
                 </div>
-                <div class="dash-kpi-icon-box">â³</div>
+                <div class="dash-kpi-icon-box">⏳</div>
             </div>
             <div class="dash-kpi-pro approved">
                 <div>
@@ -162,7 +162,7 @@ if (isset($_SESSION['booking_success'])) {
                     <div class="dash-kpi-num"><?php echo $approved_bookings; ?></div>
                     <small class="dash-kpi-sub">Confirmed match slots</small>
                 </div>
-                <div class="dash-kpi-icon-box">âœ…</div>
+                <div class="dash-kpi-icon-box">✅</div>
             </div>
         </div>
 
@@ -199,7 +199,7 @@ if (isset($_SESSION['booking_success'])) {
                         
                         <!-- Fully Booked Banner -->
                         <div class="fully-booked-banner" id="fullyBookedBanner" style="display: none;">
-                            ðŸš« Fully Booked for this Date
+                            🚫 Fully Booked for this Date
                         </div>
 
                         <div class="slots-container book-slots-pro" id="slotsGrid">
@@ -261,7 +261,7 @@ if (isset($_SESSION['booking_success'])) {
                 </div>
                 <?php if (empty($bookings)): ?>
                     <div style="text-align: center; padding: 4rem 1rem; color: var(--text-muted);">
-                        <div style="font-size: 3.5rem; margin-bottom: 1rem; opacity: 0.4;">ðŸŸï¸</div>
+                        <div style="font-size: 3.5rem; margin-bottom: 1rem; opacity: 0.4;">🏟️</div>
                         <p>No reservations found. Book a field to get started!</p>
                     </div>
                 <?php else: ?>
@@ -281,7 +281,7 @@ if (isset($_SESSION['booking_success'])) {
                                         <td style="font-weight: 700; color: var(--ref-charcoal);"><?php echo date('M d, Y', strtotime($booking['booking_date'])); ?></td>
                                         <td style="font-weight: 600; color: var(--ref-forest);"><?php echo htmlspecialchars($booking['time_slot']); ?></td>
                                         <td>
-                                            <button type="button" class="btn btn-secondary zoomable-img" data-src="<?php echo htmlspecialchars($booking['payment_proof']); ?>" style="padding: 0.35rem 0.75rem; font-size: 0.8rem; white-space: nowrap;">ðŸ–¼ï¸ View Receipt</button>
+                                            <button type="button" class="btn btn-secondary zoomable-img" data-src="<?php echo htmlspecialchars($booking['payment_proof']); ?>" style="padding: 0.35rem 0.75rem; font-size: 0.8rem; white-space: nowrap;">🖼️ View Receipt</button>
                                         </td>
                                         <td>
                                             <span class="badge badge-<?php echo htmlspecialchars($booking['status']); ?>">

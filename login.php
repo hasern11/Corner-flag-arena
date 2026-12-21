@@ -85,13 +85,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <?php if (!empty($success)): ?>
                 <div class="alert alert-success">
-                    <span>âœ…</span> <?php echo htmlspecialchars($success); ?>
+                    <span>✅</span> <?php echo htmlspecialchars($success); ?>
                 </div>
             <?php endif; ?>
 
             <?php if (!empty($error)): ?>
                 <div class="alert alert-danger">
-                    <span>âš ï¸</span> <?php echo htmlspecialchars($error); ?>
+                    <span>⚠️</span> <?php echo htmlspecialchars($error); ?>
                 </div>
             <?php endif; ?>
 

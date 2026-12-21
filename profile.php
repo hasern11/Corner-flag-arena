@@ -208,13 +208,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['change_password'])) {
                 
                 <?php if (!empty($success_profile)): ?>
                     <div class="alert alert-success">
-                        <span>âœ…</span> <?php echo htmlspecialchars($success_profile); ?>
+                        <span>✅</span> <?php echo htmlspecialchars($success_profile); ?>
                     </div>
                 <?php endif; ?>
 
                 <?php if (!empty($error_profile)): ?>
                     <div class="alert alert-danger">
-                        <span>âš ï¸</span> <?php echo htmlspecialchars($error_profile); ?>
+                        <span>⚠️</span> <?php echo htmlspecialchars($error_profile); ?>
                     </div>
                 <?php endif; ?>
 
@@ -267,13 +267,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['change_password'])) {
                 
                 <?php if (!empty($success_password)): ?>
                     <div class="alert alert-success">
-                        <span>âœ…</span> <?php echo htmlspecialchars($success_password); ?>
+                        <span>✅</span> <?php echo htmlspecialchars($success_password); ?>
                     </div>
                 <?php endif; ?>
 
                 <?php if (!empty($error_password)): ?>
                     <div class="alert alert-danger">
-                        <span>âš ï¸</span> <?php echo htmlspecialchars($error_password); ?>
+                        <span>⚠️</span> <?php echo htmlspecialchars($error_password); ?>
                     </div>
                 <?php endif; ?>
 

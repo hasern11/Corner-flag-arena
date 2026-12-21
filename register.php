@@ -82,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <?php if (!empty($error)): ?>
                 <div class="alert alert-danger">
-                    <span>âš ï¸</span> <?php echo htmlspecialchars($error); ?>
+                    <span>⚠️</span> <?php echo htmlspecialchars($error); ?>
                 </div>
             <?php endif; ?>
 

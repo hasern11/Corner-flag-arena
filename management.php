@@ -23,20 +23,20 @@ foreach ($officials as $off) {
 }
 
 $rankIcons = [
-    1 => 'ðŸ‘‘',
-    2 => 'ðŸ…',
-    3 => 'ðŸŽ–ï¸',
-    4 => 'âš™ï¸',
-    5 => 'ðŸ›¡ï¸',
+    1 => '👑',
+    2 => '🏅',
+    3 => '🎖️',
+    4 => '⚙️',
+    5 => '🛡️',
 ];
 
 $ruleIcons = [
-    'A' => 'ðŸ§¹',
-    'B' => 'âš–ï¸',
-    'C' => 'â±ï¸',
-    'D' => 'ðŸ¤',
-    'E' => 'ðŸ›¡ï¸',
-    'F' => 'ðŸ“‹',
+    'A' => '🧹',
+    'B' => '⚖️',
+    'C' => '⏱️',
+    'D' => '🤝',
+    'E' => '🛡️',
+    'F' => '📋',
 ];
 
 function format_short_title(string $title): string {
@@ -115,10 +115,10 @@ function format_card_summary(?string $responsibilities): string {
                     <?php echo render_official_portrait($founder['photo_path'], $founder['full_name']); ?>
                 </div>
                 <div class="ref-card-info">
-                    <span class="ref-rank-badge">ðŸ‘‘ RANK 01</span>
+                    <span class="ref-rank-badge">👑 RANK 01</span>
                     <h2 class="ref-official-name"><?php echo htmlspecialchars($founder['full_name']); ?></h2>
                     <?php if (!empty($founder['nickname'])): ?>
-                        <div class="ref-official-nickname">â€œ<?php echo htmlspecialchars($founder['nickname']); ?>â€</div>
+                        <div class="ref-official-nickname">“<?php echo htmlspecialchars($founder['nickname']); ?>”</div>
                     <?php endif; ?>
                     <span class="ref-position-pill"><?php echo htmlspecialchars($fTitle); ?></span>
                     <p class="ref-official-summary"><?php echo htmlspecialchars($fSummary); ?></p>
@@ -132,7 +132,7 @@ function format_card_summary(?string $responsibilities): string {
                 <?php
                     $rank = (int) $official['rank_order'];
                     $rankBadge = 'RANK ' . str_pad((string) $rank, 2, '0', STR_PAD_LEFT);
-                    $icon = $rankIcons[$rank] ?? 'â­';
+                    $icon = $rankIcons[$rank] ?? '⭐';
                     $shortTitle = format_short_title($official['position_title']);
                     $summary = format_card_summary($official['responsibilities']);
                 ?>
@@ -144,7 +144,7 @@ function format_card_summary(?string $responsibilities): string {
                         <span class="ref-rank-badge"><?php echo $icon; ?> <?php echo htmlspecialchars($rankBadge); ?></span>
                         <h3 class="ref-official-name"><?php echo htmlspecialchars($official['full_name']); ?></h3>
                         <?php if (!empty($official['nickname'])): ?>
-                            <div class="ref-official-nickname">â€œ<?php echo htmlspecialchars($official['nickname']); ?>â€</div>
+                            <div class="ref-official-nickname">“<?php echo htmlspecialchars($official['nickname']); ?>”</div>
                         <?php endif; ?>
                         <span class="ref-position-pill"><?php echo htmlspecialchars($shortTitle); ?></span>
                         <p class="ref-official-summary"><?php echo htmlspecialchars($summary); ?></p>
@@ -155,7 +155,7 @@ function format_card_summary(?string $responsibilities): string {
 
         <!-- Bottom Club Tagline Banner -->
         <div class="ref-arena-banner">
-            <div class="ref-arena-banner-ball" aria-hidden="true">âš½</div>
+            <div class="ref-arena-banner-ball" aria-hidden="true">⚽</div>
             <div>
                 <h3>CORNER FLAG ARENA</h3>
                 <p>A Well Managed Arena for a Better Sporting Experience</p>
@@ -256,7 +256,7 @@ function format_card_summary(?string $responsibilities): string {
             <div class="mgmt-section-head">
                 <div>
                     <span class="mgmt-section-eyebrow">Standards &amp; Conduct</span>
-                    <h2 class="mgmt-section-title">CORNER FLAG ARENA â€” OFFICIAL STAFF RULES AND REGULATIONS</h2>
+                    <h2 class="mgmt-section-title">CORNER FLAG ARENA — OFFICIAL STAFF RULES AND REGULATIONS</h2>
                 </div>
             </div>
 
@@ -264,7 +264,7 @@ function format_card_summary(?string $responsibilities): string {
                 <?php foreach ($rules as $rule): ?>
                     <?php
                         $code = $rule['section_code'];
-                        $icon = $ruleIcons[$code] ?? 'ðŸ“Œ';
+                        $icon = $ruleIcons[$code] ?? '📌';
                         $policyItems = split_lines($rule['rules_text']);
                     ?>
                     <article class="rule-card">

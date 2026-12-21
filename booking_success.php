@@ -46,7 +46,7 @@ $formatted_date = date('l, F d, Y', strtotime($date));
     <div class="container">
         <div class="success-card">
             <div class="success-icon-wrapper">
-                <span>âœ“</span>
+                <span>✓</span>
             </div>
             
             <h2 class="success-title">Booking Submitted!</h2>

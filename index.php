@@ -50,7 +50,7 @@ $slot_prices = get_all_slot_prices();
             <div class="hero-pro-content">
                 <div class="hero-pro-badge">
                     <img src="assets/logo.png" alt="Corner Flag Arena Crest">
-                    <span>Badawa Layout, Kano &bull; Open 2:00 PM â€“ 11:00 PM</span>
+                    <span>Badawa Layout, Kano &bull; Open 2:00 PM – 11:00 PM</span>
                 </div>
                 <h1>Welcome to <span>Corner Flag Arena</span></h1>
                 <p>
@@ -68,7 +68,7 @@ $slot_prices = get_all_slot_prices();
                 </div>
                 <div class="hero-pro-stats">
                     <div class="hero-stat">
-                        <strong>2PM â€“ 11PM</strong>
+                        <strong>2PM – 11PM</strong>
                         <span>Daily Match Hours</span>
                     </div>
                     <div class="hero-stat">
@@ -86,7 +86,7 @@ $slot_prices = get_all_slot_prices();
                 <div class="hero-media-frame">
                     <img src="assets/stadium-hero.jpg" alt="Corner Flag Arena Pitch">
                     <div class="hero-media-overlay">
-                        <span class="hero-media-tag">ðŸŸï¸ Official Matchday Turf</span>
+                        <span class="hero-media-tag">🏟️ Official Matchday Turf</span>
                         <strong>Corner Flag Arena</strong>
                         <small>Leadership, Discipline, Excellence &amp; Teamwork</small>
                     </div>
@@ -105,21 +105,21 @@ $slot_prices = get_all_slot_prices();
                         <h3 style="color: var(--primary)">Premium Turf</h3>
                         <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 5px;">High-grade artificial grass designed for optimal ball control and player safety.</p>
                     </div>
-                    <div class="kpi-icon" style="color: var(--primary)">ðŸŸï¸</div>
+                    <div class="kpi-icon" style="color: var(--primary)">🏟️</div>
                 </div>
                 <div class="kpi-card" style="border-left-color: var(--accent-yellow)">
                     <div class="kpi-info">
                         <h3 style="color: var(--primary-dark)">Top Floodlights</h3>
                         <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 5px;">Bright, professional-grade LED lighting for perfect visibility during night matches.</p>
                     </div>
-                    <div class="kpi-icon" style="color: var(--accent-yellow)">ðŸ’¡</div>
+                    <div class="kpi-icon" style="color: var(--accent-yellow)">💡</div>
                 </div>
                 <div class="kpi-card" style="border-left-color: var(--accent-red)">
                     <div class="kpi-info">
                         <h3 style="color: var(--accent-red)">Easy Booking</h3>
                         <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 5px;">Reserve your slot online, upload proof of payment, and get immediate verification.</p>
                     </div>
-                    <div class="kpi-icon" style="color: var(--accent-red)">ðŸ“…</div>
+                    <div class="kpi-icon" style="color: var(--accent-red)">📅</div>
                 </div>
             </div>
         </section>
@@ -127,15 +127,15 @@ $slot_prices = get_all_slot_prices();
         <!-- Booking Hours & Live Pricing -->
         <?php
             $slotCatalog = [
-                '2PM-3PM'   => ['time' => '2:00 PM â€“ 3:00 PM',  'session' => 'Early Afternoon',   'period' => 'â˜€ï¸ Afternoon',      'prime' => false],
-                '3PM-4PM'   => ['time' => '3:00 PM â€“ 4:00 PM',  'session' => 'Mid Afternoon',     'period' => 'â˜€ï¸ Afternoon',      'prime' => false],
-                '4PM-5PM'   => ['time' => '4:00 PM â€“ 5:00 PM',  'session' => 'Afternoon Kick-off','period' => 'â˜€ï¸ Afternoon',      'prime' => false],
-                '5PM-6PM'   => ['time' => '5:00 PM â€“ 6:00 PM',  'session' => 'Golden Hour',       'period' => 'ðŸŒ… Sunset',         'prime' => false],
-                '6PM-7PM'   => ['time' => '6:00 PM â€“ 7:00 PM',  'session' => 'Twilight Clash',    'period' => 'ðŸŒ™ Floodlights',    'prime' => true],
-                '7PM-8PM'   => ['time' => '7:00 PM â€“ 8:00 PM',  'session' => 'Prime Time Lights', 'period' => 'ðŸŒ™ Floodlights',    'prime' => true],
-                '8PM-9PM'   => ['time' => '8:00 PM â€“ 9:00 PM',  'session' => 'Evening Showdown',  'period' => 'ðŸŒ™ Floodlights',    'prime' => true],
-                '9PM-10PM'  => ['time' => '9:00 PM â€“ 10:00 PM', 'session' => 'Night Lights',      'period' => 'ðŸŒ™ Night Session',  'prime' => false],
-                '10PM-11PM' => ['time' => '10:00 PM â€“ 11:00 PM','session' => 'Closing Clash',     'period' => 'ðŸŒ™ Night Session',  'prime' => false],
+                '2PM-3PM'   => ['time' => '2:00 PM – 3:00 PM',  'session' => 'Early Afternoon',   'period' => '☀️ Afternoon',      'prime' => false],
+                '3PM-4PM'   => ['time' => '3:00 PM – 4:00 PM',  'session' => 'Mid Afternoon',     'period' => '☀️ Afternoon',      'prime' => false],
+                '4PM-5PM'   => ['time' => '4:00 PM – 5:00 PM',  'session' => 'Afternoon Kick-off','period' => '☀️ Afternoon',      'prime' => false],
+                '5PM-6PM'   => ['time' => '5:00 PM – 6:00 PM',  'session' => 'Golden Hour',       'period' => '🌅 Sunset',         'prime' => false],
+                '6PM-7PM'   => ['time' => '6:00 PM – 7:00 PM',  'session' => 'Twilight Clash',    'period' => '🌙 Floodlights',    'prime' => true],
+                '7PM-8PM'   => ['time' => '7:00 PM – 8:00 PM',  'session' => 'Prime Time Lights', 'period' => '🌙 Floodlights',    'prime' => true],
+                '8PM-9PM'   => ['time' => '8:00 PM – 9:00 PM',  'session' => 'Evening Showdown',  'period' => '🌙 Floodlights',    'prime' => true],
+                '9PM-10PM'  => ['time' => '9:00 PM – 10:00 PM', 'session' => 'Night Lights',      'period' => '🌙 Night Session',  'prime' => false],
+                '10PM-11PM' => ['time' => '10:00 PM – 11:00 PM','session' => 'Closing Clash',     'period' => '🌙 Night Session',  'prime' => false],
             ];
             $bookHref = isset($_SESSION['user_id']) ? 'dashboard.php' : 'login.php';
         ?>
@@ -188,7 +188,7 @@ $slot_prices = get_all_slot_prices();
                     $homeExecs[] = $off;
                 }
             }
-            $homeRankIcons = [1 => 'ðŸ‘‘', 2 => 'ðŸ…', 3 => 'ðŸŽ–ï¸', 4 => 'âš™ï¸', 5 => 'ðŸ›¡ï¸'];
+            $homeRankIcons = [1 => '👑', 2 => '🏅', 3 => '🎖️', 4 => '⚙️', 5 => '🛡️'];
         ?>
         <section class="mgmt-section" id="about-leadership">
             <div class="mgmt-section-head">
@@ -215,10 +215,10 @@ $slot_prices = get_all_slot_prices();
                         <?php echo render_official_portrait($homeFounder['photo_path'], $homeFounder['full_name']); ?>
                     </div>
                     <div class="ref-card-info">
-                        <span class="ref-rank-badge">ðŸ‘‘ RANK 01</span>
+                        <span class="ref-rank-badge">👑 RANK 01</span>
                         <h3 class="ref-official-name"><?php echo htmlspecialchars($homeFounder['full_name']); ?></h3>
                         <?php if (!empty($homeFounder['nickname'])): ?>
-                            <div class="ref-official-nickname">â€œ<?php echo htmlspecialchars($homeFounder['nickname']); ?>â€</div>
+                            <div class="ref-official-nickname">“<?php echo htmlspecialchars($homeFounder['nickname']); ?>”</div>
                         <?php endif; ?>
                         <span class="ref-position-pill"><?php echo htmlspecialchars($fTitle); ?></span>
                         <p class="ref-official-summary"><?php echo htmlspecialchars($fSummary); ?></p>
@@ -231,7 +231,7 @@ $slot_prices = get_all_slot_prices();
                     <?php
                         $rank = (int) $official['rank_order'];
                         $rankBadge = 'RANK ' . str_pad((string) $rank, 2, '0', STR_PAD_LEFT);
-                        $icon = $homeRankIcons[$rank] ?? 'â­';
+                        $icon = $homeRankIcons[$rank] ?? '⭐';
                         $shortTitle = preg_replace('/,\s*Corner Flag Arena$/i', '', rtrim($official['position_title'], '.'));
                         $oLines = split_lines($official['responsibilities']);
                         $oSummary = implode(' ', array_slice($oLines, 0, 2));
@@ -244,7 +244,7 @@ $slot_prices = get_all_slot_prices();
                             <span class="ref-rank-badge"><?php echo $icon; ?> <?php echo htmlspecialchars($rankBadge); ?></span>
                             <h3 class="ref-official-name"><?php echo htmlspecialchars($official['full_name']); ?></h3>
                             <?php if (!empty($official['nickname'])): ?>
-                                <div class="ref-official-nickname">â€œ<?php echo htmlspecialchars($official['nickname']); ?>â€</div>
+                                <div class="ref-official-nickname">“<?php echo htmlspecialchars($official['nickname']); ?>”</div>
                             <?php endif; ?>
                             <span class="ref-position-pill"><?php echo htmlspecialchars($shortTitle); ?></span>
                             <p class="ref-official-summary"><?php echo htmlspecialchars($oSummary); ?></p>
@@ -261,14 +261,14 @@ $slot_prices = get_all_slot_prices();
                 <div>
                     <h3 style="color: var(--primary-dark); font-size: 1.25rem; margin-bottom: 0.5rem;">Where to Find Us</h3>
                     <p style="font-size: 1.05rem; font-weight: 600; color: var(--text-dark); margin-bottom: 1rem;">
-                        ðŸ“ Corner Flag Arena, Badawa Layout, Kano
+                        📍 Corner Flag Arena, Badawa Layout, Kano
                     </p>
                     <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
                         Our arena is conveniently located in Badawa Layout, Kano. We provide high-quality artificial turf, floodlights for night matches, and a secure environment.
                     </p>
                     <div style="display: flex; gap: 0.5rem; flex-direction: column;">
-                        <div><span style="font-weight: 700; color: var(--primary-dark);">ðŸ“ž Support:</span> <span style="color: var(--text-dark);">08060398252 / 08148774505</span></div>
-                        <div><span style="font-weight: 700; color: var(--primary-dark);">â° Hours:</span> <span style="color: var(--text-dark);">2:00 PM â€“ 11:00 PM Daily</span></div>
+                        <div><span style="font-weight: 700; color: var(--primary-dark);">📞 Support:</span> <span style="color: var(--text-dark);">08060398252 / 08148774505</span></div>
+                        <div><span style="font-weight: 700; color: var(--primary-dark);">⏰ Hours:</span> <span style="color: var(--text-dark);">2:00 PM – 11:00 PM Daily</span></div>
                     </div>
                 </div>
                 <div>
