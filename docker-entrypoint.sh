@@ -19,4 +19,9 @@ chmod -R 775 /var/www/html/uploads /var/www/html/logs 2>/dev/null || true
 # Run idempotent DB initialization
 php /var/www/html/scripts/init_db.php || true
 
+# Ensure only mpm_prefork is enabled for mod_php
+rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*
+ln -sf /etc/apache2/mods-available/mpm_prefork.load /etc/apache2/mods-enabled/mpm_prefork.load
+ln -sf /etc/apache2/mods-available/mpm_prefork.conf /etc/apache2/mods-enabled/mpm_prefork.conf
+
 exec apache2-foreground
