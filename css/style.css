@@ -3227,3 +3227,244 @@ header {
         height: 152px;
     }
 }
+
+/* ==========================================================================
+   MONIEPOINT SECURE PAYMENT, ADMIN NOTIFICATIONS, MONTHLY KPIs & ADMIN LOGIN
+   ========================================================================== */
+
+.payment-secure-badge {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 0.34rem 0.85rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.payment-safety-note {
+    margin-top: 1rem;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #d97706;
+    color: #78350f;
+    padding: 0.78rem 1rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+/* Admin Notification Strip */
+.admin-notif-chip {
+    background: rgba(245, 158, 11, 0.22) !important;
+    border-color: rgba(245, 158, 11, 0.55) !important;
+    color: #fde68a !important;
+}
+
+.admin-notif-panel {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-left: 5px solid #d97706;
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 20px rgba(217, 119, 6, 0.08);
+}
+
+.admin-notif-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    color: #78350f;
+    font-size: 0.94rem;
+    margin-bottom: 0.65rem;
+}
+
+.admin-notif-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.admin-notif-item {
+    background: #ffffff;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 0.55rem 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: #1e293b;
+}
+
+.admin-notif-item small {
+    color: #64748b;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Monthly Performance KPI Strip */
+.admin-monthly-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+    margin-bottom: 1.75rem;
+}
+
+.dash-kpi-pro.month-bookings {
+    border-left-color: #0ea5e9;
+    background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+}
+
+.dash-kpi-pro.month-revenue {
+    border-left-color: #0b3b22;
+    background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
+}
+
+@media (max-width: 768px) {
+    .admin-monthly-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Refreshed Executive Admin Login Page */
+body.admin-login-page {
+    background:
+        radial-gradient(circle at 18% 22%, rgba(25, 195, 125, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(224, 176, 59, 0.12) 0%, transparent 42%),
+        linear-gradient(135deg, #062113 0%, #0b3b22 55%, #072817 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-login-shell {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.25rem;
+}
+
+.admin-login-card {
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(224, 176, 59, 0.45);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.38);
+}
+
+.admin-login-head {
+    background: linear-gradient(180deg, #072817 0%, #0b3b22 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 2rem 1.75rem 1.65rem;
+    border-bottom: 3px solid var(--ref-gold);
+}
+
+.admin-login-crest {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 2.5px solid var(--ref-gold);
+    background: #ffffff;
+    object-fit: cover;
+    margin: 0 auto 0.85rem;
+    display: block;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.admin-login-pill {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: #f6d57a;
+    background: rgba(224, 176, 59, 0.16);
+    border: 1px solid rgba(224, 176, 59, 0.45);
+    padding: 0.24rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.6rem;
+}
+
+.admin-login-head h2 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin: 0 0 0.2rem;
+    color: #ffffff;
+}
+
+.admin-login-head p {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.78);
+    margin: 0;
+}
+
+.admin-login-body {
+    padding: 1.85rem 1.75rem 1.65rem;
+}
+
+.password-toggle-wrap {
+    position: relative;
+}
+
+.password-toggle-wrap .form-control {
+    padding-right: 4.5rem;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 0.65rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #eef7f2;
+    border: 1px solid #d1e7da;
+    color: #0b3b22;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.28rem 0.62rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.password-toggle-btn:hover {
+    background: #d1fae5;
+}
+
+.admin-login-submit {
+    margin-top: 0.6rem;
+    padding: 0.85rem 1.25rem;
+    font-size: 0.98rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #0b3b22 0%, #125231 100%);
+    border: 1px solid #0b3b22;
+    color: #ffffff;
+}
+
+.admin-login-submit:hover {
+    background: linear-gradient(135deg, #125231 0%, #0f764c 100%);
+}
+
+.admin-login-security {
+    margin-top: 1.15rem;
+    text-align: center;
+    font-size: 0.76rem;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+}
+
+body.admin-login-page footer {
+    margin-top: 0;
+}

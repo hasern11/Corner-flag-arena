@@ -306,6 +306,11 @@ try {
         $_SESSION['admin_success'] = 'Admin password updated successfully!';
         redirect_back('settings');
 
+    } elseif ($action === 'mark_notifications_read') {
+        $pdo->exec("UPDATE admin_notifications SET is_read = 1 WHERE is_read = 0");
+        $_SESSION['admin_success'] = 'All booking notifications marked as read.';
+        redirect_back($redirect_view ?: 'bookings');
+
     } else {
         $_SESSION['admin_error'] = 'Unknown management action.';
         redirect_back($redirect_view);

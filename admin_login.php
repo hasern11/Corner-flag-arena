@@ -14,10 +14,9 @@ $error = '';
 $rate_key = 'admin_login';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // CSRF check
     require_csrf();
 
-    // Rate limiting — 5 attempts, 15-min lockout
+    // Rate limiting — 5 attempts, 15-min lockout (IP-bound in MySQL)
     if (is_rate_limited($rate_key)) {
         $mins = get_lockout_minutes_remaining($rate_key);
         $error = "Too many failed attempts. Please wait {$mins} minute(s) before trying again.";
@@ -25,13 +24,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $username = trim($_POST['username'] ?? '');
         $password = $_POST['password'] ?? '';
 
-        // Fetch admin from DB
         $stmt = $pdo->prepare("SELECT * FROM admins WHERE username = ? LIMIT 1");
         $stmt->execute([$username]);
         $admin = $stmt->fetch();
 
         if ($admin && password_verify($password, $admin['password_hash'])) {
-            // Regenerate session ID to prevent session fixation
             session_regenerate_id(true);
             reset_rate_limit($rate_key);
             $_SESSION['admin_logged_in'] = true;
@@ -54,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="icon" href="assets/logo.png" type="image/png">
     <link rel="stylesheet" href="css/style.css?v=<?php echo filemtime(__DIR__ . '/css/style.css'); ?>">
 </head>
-<body>
+<body class="admin-login-page">
     <header>
         <div class="header-container">
             <a href="index.php" class="logo-wrapper">
@@ -66,46 +63,74 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </a>
             <ul class="nav-links">
                 <li><a href="index.php">Home</a></li>
+                <li><a href="management.php">Management</a></li>
                 <li><a href="admin_login.php" class="active">Admin Portal</a></li>
             </ul>
         </div>
     </header>
 
-    <div class="container">
-        <div class="auth-wrapper" style="border-top-color: var(--accent-yellow);">
-            <h2 class="auth-title">Admin Login</h2>
-            <p class="auth-subtitle">Corner Flag Arena Management</p>
+    <main class="admin-login-shell">
+        <div class="admin-login-card">
+            <div class="admin-login-head">
+                <img src="assets/logo.png" alt="Corner Flag Arena Crest" class="admin-login-crest">
+                <span class="admin-login-pill">🔒 Authorized Access Only</span>
+                <h2>Admin Portal</h2>
+                <p>Corner Flag Arena Management &amp; Operations</p>
+            </div>
 
-            <?php if (!empty($error)): ?>
-                <div class="alert alert-danger">
-                    <span>⚠️</span> <?php echo htmlspecialchars($error); ?>
-                </div>
-            <?php endif; ?>
+            <div class="admin-login-body">
+                <?php if (!empty($error)): ?>
+                    <div class="alert alert-danger" style="margin-bottom: 1.15rem;">
+                        <span>⚠️</span> <?php echo htmlspecialchars($error); ?>
+                    </div>
+                <?php endif; ?>
 
-            <form action="admin_login.php" method="POST">
-                <?php echo csrf_field(); ?>
-                <div class="form-group">
-                    <label for="username">Username</label>
-                    <input type="text" id="username" name="username" class="form-control" placeholder="Enter username" required autocomplete="username">
-                </div>
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" class="form-control" placeholder="Enter password" required autocomplete="current-password">
-                </div>
-                <button type="submit" class="btn btn-yellow btn-block">Log In as Admin</button>
-            </form>
+                <form action="admin_login.php" method="POST" autocomplete="on">
+                    <?php echo csrf_field(); ?>
+                    <div class="form-group">
+                        <label for="username">Admin Username</label>
+                        <input type="text" id="username" name="username" class="form-control" placeholder="Enter admin username" required autocomplete="username" autofocus>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-toggle-wrap">
+                            <input type="password" id="password" name="password" class="form-control" placeholder="Enter password" required autocomplete="current-password">
+                            <button type="button" id="toggleAdminPwd" class="password-toggle-btn" aria-label="Show password">Show</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block admin-login-submit">
+                        Sign In to Dashboard &rarr;
+                    </button>
+                </form>
 
-            <div class="auth-footer">
-                <a href="index.php">Back to Landing Page</a>
+                <div class="admin-login-security">
+                    Protected by CSRF verification, encrypted sessions &amp; IP rate limiting.
+                </div>
+
+                <div class="auth-footer" style="margin-top: 1.25rem;">
+                    <a href="index.php">&larr; Back to Main Website</a>
+                </div>
             </div>
         </div>
-    </div>
+    </main>
 
     <footer>
         <div class="container">
             <p>&copy; <?php echo date('Y'); ?> Corner Flag Arena. All rights reserved.</p>
         </div>
     </footer>
+
+    <script>
+        const toggleBtn = document.getElementById('toggleAdminPwd');
+        const pwdInput = document.getElementById('password');
+        if (toggleBtn && pwdInput) {
+            toggleBtn.addEventListener('click', function() {
+                const isPwd = pwdInput.type === 'password';
+                pwdInput.type = isPwd ? 'text' : 'password';
+                toggleBtn.textContent = isPwd ? 'Hide' : 'Show';
+            });
+        }
+    </script>
     <script src="assets/nav.js?v=<?php echo filemtime(__DIR__ . '/assets/nav.js'); ?>"></script>
 </body>
 </html>

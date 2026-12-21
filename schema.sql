@@ -150,4 +150,15 @@ CREATE TABLE IF NOT EXISTS `staff_duties` (
     FOREIGN KEY (`staff_member_id`) REFERENCES `staff_members`(`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- Create admin_notifications table (alerts admin when a new booking is submitted)
+CREATE TABLE IF NOT EXISTS `admin_notifications` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `booking_id` INT DEFAULT NULL,
+    `title` VARCHAR(120) NOT NULL,
+    `message` VARCHAR(255) NOT NULL,
+    `is_read` TINYINT(1) NOT NULL DEFAULT 0,
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (`booking_id`) REFERENCES `bookings`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 

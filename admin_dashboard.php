@@ -12,17 +12,62 @@ require_once 'config/settings.php';
 require_once 'config/management_helper.php';
 
 // Fetch overall KPI stats
-$stats_stmt = $pdo->query("SELECT COUNT(*) as total, 
+$stats_stmt = $pdo->query("SELECT COUNT(*) as total,
                                  SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) as pending,
-                                 SUM(CASE WHEN status = 'approved' THEN 1 ELSE 0 END) as approved 
+                                 SUM(CASE WHEN status = 'approved' THEN 1 ELSE 0 END) as approved
                           FROM bookings");
 $stats = $stats_stmt->fetch();
 
-$total_bookings = $stats['total'] ?? 0;
-$pending_bookings = $stats['pending'] ?? 0;
-$approved_bookings = $stats['approved'] ?? 0;
-$booking_price = (int) get_setting('booking_price', '15000');
-$total_revenue = $approved_bookings * $booking_price;
+$total_bookings    = (int) ($stats['total'] ?? 0);
+$pending_bookings  = (int) ($stats['pending'] ?? 0);
+$approved_bookings = (int) ($stats['approved'] ?? 0);
+
+$slot_prices_lookup = get_all_slot_prices();
+$fallback_price     = (int) get_setting('booking_price', '15000');
+
+// Accurate slot-based total revenue & current month stats
+$current_month_key   = date('Y-m');
+$current_month_label = date('F Y');
+$total_revenue       = 0;
+$month_bookings      = 0;
+$month_approved      = 0;
+$month_pending       = 0;
+$month_revenue       = 0;
+
+$rev_stmt = $pdo->query("SELECT booking_date, time_slot, status FROM bookings");
+while ($bRow = $rev_stmt->fetch()) {
+    $slotAmt = (int) ($slot_prices_lookup[$bRow['time_slot']] ?? $fallback_price);
+    $isThisMonth = (substr($bRow['booking_date'], 0, 7) === $current_month_key);
+
+    if ($bRow['status'] === 'approved') {
+        $total_revenue += $slotAmt;
+    }
+    if ($isThisMonth) {
+        $month_bookings++;
+        if ($bRow['status'] === 'approved') {
+            $month_approved++;
+            $month_revenue += $slotAmt;
+        } elseif ($bRow['status'] === 'pending') {
+            $month_pending++;
+        }
+    }
+}
+
+// Fetch admin booking notifications
+$unread_notifications = 0;
+$recent_notifications = [];
+try {
+    $unread_notifications = (int) $pdo->query("SELECT COUNT(*) FROM admin_notifications WHERE is_read = 0")->fetchColumn();
+    $recent_notifications = $pdo->query(
+        "SELECT id, booking_id, title, message, is_read, created_at
+         FROM admin_notifications
+         ORDER BY created_at DESC, id DESC
+         LIMIT 6"
+    )->fetchAll();
+} catch (PDOException $e) {
+    $unread_notifications = 0;
+    $recent_notifications = [];
+}
 
 $view = $_GET['view'] ?? 'bookings';
 
@@ -202,6 +247,7 @@ if (isset($_SESSION['admin_success'])) {
                 </div>
                 <div class="admin-top-right">
                     <div class="admin-top-meta">
+                        <span class="admin-meta-chip admin-notif-chip" id="adminNotifBadgeChip" title="Unread booking notifications">🔔 <span id="adminNotifCount"><?php echo $unread_notifications; ?></span> Alert<?php echo $unread_notifications === 1 ? '' : 's'; ?></span>
                         <span class="admin-meta-chip">👤 <?php echo htmlspecialchars($_SESSION['admin_username'] ?? 'admin'); ?></span>
                         <span class="admin-meta-chip">📅 <?php echo date('D, M j, Y'); ?></span>
                     </div>
@@ -209,6 +255,31 @@ if (isset($_SESSION['admin_success'])) {
                         <a href="admin_dashboard.php?view=calendar" class="admin-quick-btn">📅 Calendar</a>
                         <a href="admin_dashboard.php?view=inspections" class="admin-quick-btn">🧹 Inspections</a>
                     </div>
+                </div>
+            </div>
+
+            <!-- Live Admin Booking Notification Strip -->
+            <div id="liveNotifBanner" class="admin-notif-panel" style="<?php echo $unread_notifications > 0 ? '' : 'display: none;'; ?>">
+                <div class="admin-notif-head">
+                    <div>
+                        <strong>🔔 New Booking Notification<?php echo $unread_notifications > 1 ? 's' : ''; ?> (<span id="liveNotifBannerCount"><?php echo $unread_notifications; ?></span> unread)</strong>
+                    </div>
+                    <form action="admin_management_action.php" method="POST" style="display:inline;">
+                        <?php echo csrf_field(); ?>
+                        <input type="hidden" name="action" value="mark_notifications_read">
+                        <input type="hidden" name="redirect_view" value="<?php echo htmlspecialchars($view); ?>">
+                        <button type="submit" class="btn btn-secondary" style="padding: 0.32rem 0.78rem; font-size: 0.78rem;">✓ Mark All Read</button>
+                    </form>
+                </div>
+                <div class="admin-notif-list" id="liveNotifList">
+                    <?php foreach ($recent_notifications as $nf): ?>
+                        <?php if ((int)$nf['is_read'] === 0): ?>
+                            <div class="admin-notif-item">
+                                <span><strong><?php echo htmlspecialchars($nf['title']); ?>:</strong> <?php echo htmlspecialchars($nf['message']); ?></span>
+                                <small><?php echo date('M d, H:i', strtotime($nf['created_at'])); ?></small>
+                            </div>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
                 </div>
             </div>
 
@@ -258,6 +329,26 @@ if (isset($_SESSION['admin_success'])) {
                         <small class="dash-kpi-sub">From approved games</small>
                     </div>
                     <div class="dash-kpi-icon-box">💰</div>
+                </div>
+            </div>
+
+            <!-- Monthly Performance KPI Strip -->
+            <div class="admin-monthly-kpi-grid">
+                <div class="dash-kpi-pro month-bookings">
+                    <div>
+                        <span class="dash-kpi-label">Total Bookings (<?php echo htmlspecialchars($current_month_label); ?>)</span>
+                        <div class="dash-kpi-num"><?php echo $month_bookings; ?></div>
+                        <small class="dash-kpi-sub"><?php echo $month_approved; ?> approved &bull; <?php echo $month_pending; ?> pending this month</small>
+                    </div>
+                    <div class="dash-kpi-icon-box">📆</div>
+                </div>
+                <div class="dash-kpi-pro month-revenue">
+                    <div>
+                        <span class="dash-kpi-label">Total Money Earned (<?php echo htmlspecialchars($current_month_label); ?>)</span>
+                        <div class="dash-kpi-num">₦<?php echo number_format($month_revenue); ?></div>
+                        <small class="dash-kpi-sub">Approved Moniepoint slot payments this month</small>
+                    </div>
+                    <div class="dash-kpi-icon-box">🏦</div>
                 </div>
             </div>
 
@@ -1203,6 +1294,35 @@ if (isset($_SESSION['admin_success'])) {
                     });
                 });
             }
+
+            // Live polling for new booking notifications (every 30s)
+            setInterval(function() {
+                fetch('admin_notifications.php', { credentials: 'same-origin' })
+                    .then(res => res.ok ? res.json() : null)
+                    .then(data => {
+                        if (!data) return;
+                        const countEl = document.getElementById('adminNotifCount');
+                        const banner = document.getElementById('liveNotifBanner');
+                        const bannerCount = document.getElementById('liveNotifBannerCount');
+                        const listEl = document.getElementById('liveNotifList');
+                        if (countEl) countEl.textContent = data.unread_count;
+                        if (bannerCount) bannerCount.textContent = data.unread_count;
+                        if (banner && listEl) {
+                            const unread = (data.notifications || []).filter(n => parseInt(n.is_read, 10) === 0);
+                            if (data.unread_count > 0) {
+                                banner.style.display = '';
+                                listEl.innerHTML = unread.map(n => {
+                                    const safeTitle = String(n.title || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+                                    const safeMsg = String(n.message || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+                                    return `<div class="admin-notif-item"><span><strong>${safeTitle}:</strong> ${safeMsg}</span><small>${n.created_at || ''}</small></div>`;
+                                }).join('');
+                            } else {
+                                banner.style.display = 'none';
+                            }
+                        }
+                    })
+                    .catch(() => {});
+            }, 30000);
         });
     </script>
     <script src="assets/nav.js?v=<?php echo filemtime(__DIR__ . '/assets/nav.js'); ?>"></script>

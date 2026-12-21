@@ -234,7 +234,7 @@ if (isset($_SESSION['booking_success'])) {
                             <span class="book-summary-label">Selected Slot Rate (1 Hour)</span>
                             <div id="priceDisplay" class="book-summary-amount"></div>
                         </div>
-                        <span class="book-summary-pill">Opay Transfer</span>
+                        <span class="book-summary-pill">Moniepoint Transfer</span>
                     </div>
 
                     <button type="submit" class="btn btn-primary btn-block book-submit-pro" id="submitBtn" disabled>
