@@ -23,9 +23,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
-    // Default WebView URL: points to local XAMPP server on host machine from Android Emulator.
-    // Replace this with your hosted domain URL when deploying online.
-    private static final String APP_URL = "http://10.0.2.2/corner-flag-arena/";
+    // Production WebView URL (Railway fallback: https://corner-flag-arena-production.up.railway.app/)
+    private static final String APP_URL = "https://cornerflagarena.com.ng/";
     private static final int SPLASH_DELAY_MS = 2500;
 
     private WebView webView;
